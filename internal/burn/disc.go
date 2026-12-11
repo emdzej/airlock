@@ -158,7 +158,8 @@ var speedRE = regexp.MustCompile(`^Write speed\s*([LHlh]?)\s*:\s*(\d+)k\s*,\s*([
 
 // parseSpeeds collects the drive's write speeds, slowest first. The
 // plain "Write speed" lines are the drive's list; when there are none,
-// the L / H best guesses stand in.
+// the L / H best guesses stand in. Drives may list one x-speed twice a
+// few kB/s apart (4233k and 4234k, both 24x): the faster one is kept.
 func parseSpeeds(out string) []Speed {
 	var listed, guessed []Speed
 	for _, line := range strings.Split(out, "\n") {
@@ -181,8 +182,11 @@ func parseSpeeds(out string) []Speed {
 	if len(listed) == 0 {
 		listed = guessed
 	}
-	slices.SortFunc(listed, func(a, b Speed) int { return a.KBps - b.KBps })
-	return slices.CompactFunc(listed, func(a, b Speed) bool { return a.KBps == b.KBps })
+	// Fastest first, so compacting by label keeps the fastest of each.
+	slices.SortFunc(listed, func(a, b Speed) int { return b.KBps - a.KBps })
+	listed = slices.CompactFunc(listed, func(a, b Speed) bool { return a.Label == b.Label })
+	slices.Reverse(listed)
+	return listed
 }
 
 // isRewritable reports whether a media name from xorriso is erasable:

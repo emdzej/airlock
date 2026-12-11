@@ -115,6 +115,17 @@ Read speed L : 11080k ,  8.0xD`
 	if got := parseSpeeds(out); !reflect.DeepEqual(got, []Speed{{1764, "10x"}, {8467, "48x"}}) {
 		t.Errorf("guesses: got %v", got)
 	}
+	// An LG GP60NS50 with a blank CD-R lists 24x twice.
+	out = `Read speed   :   4233k , 24.0xC
+Write speed  :   4234k , 24.0xC
+Write speed  :   4233k , 24.0xC
+Write speed  :   2822k , 16.0xC
+Write speed  :   1764k , 10.0xC
+Write speed L:   1764k , 10.0xC
+Write speed H:   4234k , 24.0xC`
+	if got := parseSpeeds(out); !reflect.DeepEqual(got, []Speed{{1764, "10x"}, {2822, "16x"}, {4234, "24x"}}) {
+		t.Errorf("GP60NS50: got %v", got)
+	}
 	if got := parseSpeeds("xorriso : NOTE : Output device is not an MMC drive."); got != nil {
 		t.Errorf("no speeds: got %v", got)
 	}

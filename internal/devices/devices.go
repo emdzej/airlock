@@ -259,6 +259,10 @@ func convertNode(n lsblkNode) Device {
 		ReadOnly:  n.RO,
 		Optical:   n.Type == "rom",
 	}
+	// A blank disc reports a single 2048-byte block: nothing readable.
+	if d.Optical && n.FSType == "" && n.Size <= 2048 {
+		d.SizeBytes = 0
+	}
 	// A disc's filesystem sits on the drive itself (sr0 has no partitions):
 	// list it as the one partition, so it shows up like any other.
 	if d.Optical && n.FSType != "" {

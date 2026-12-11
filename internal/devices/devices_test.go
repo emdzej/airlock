@@ -56,8 +56,8 @@ func TestConvertNodeOptical(t *testing.T) {
 		t.Errorf("disc partition = %+v", p)
 	}
 
-	empty := convertNode(lsblkNode{Name: "sr0", Type: "rom", Tran: "usb"})
-	if !empty.Optical || len(empty.Partitions) != 0 {
+	empty := convertNode(lsblkNode{Name: "sr0", Type: "rom", Tran: "usb", Size: 2048}) // a blank disc
+	if !empty.Optical || len(empty.Partitions) != 0 || empty.SizeBytes != 0 {
 		t.Errorf("empty drive = %+v", empty)
 	}
 	// A superfloppy USB stick keeps its existing shape.
