@@ -53,7 +53,7 @@ final class ScreenshotTests: XCTestCase {
         }
         XCTAssertGreaterThan(menu.frame.width, 0, "menu-bar menu didn't open")
         settle(0.8)
-        snap(menu, "06-menu")
+        snap(menu, "08-menu")
         app.typeKey(.escape, modifierFlags: [])
 
         item(window, "EOS_DIGITAL").click()
@@ -78,14 +78,33 @@ final class ScreenshotTests: XCTestCase {
         sheet.buttons["Check"].firstMatch.click()
         XCTAssertTrue(item(sheet, "No errors found").waitForExistence(timeout: 15))
         settle()
-        snap(window, "04-check")
+        snap(window, "06-check")
         sheet.buttons["Close"].firstMatch.click()
 
         window.buttons["Format…"].firstMatch.click()
         XCTAssertTrue(window.sheets.firstMatch.waitForExistence(timeout: 5))
         settle()
-        snap(window, "05-format")
+        snap(window, "07-format")
         window.sheets.firstMatch.buttons["Cancel"].firstMatch.click()
+        settle(0.8)
+        back(window)
+
+        // Drive health: the T7 reports SMART.
+        open(window, "Samsung Portable SSD T7")
+        XCTAssertTrue(item(window, "Healthy").waitForExistence(timeout: 10))
+        settle()
+        snap(window, "04-health")
+        back(window)
+
+        // The DVD writer's Burn sheet, with the drive's write speeds.
+        open(window, "HL-DT-ST DVDRAM GP60NS50")
+        window.buttons["Burn Image…"].firstMatch.click()
+        let burn = window.sheets.firstMatch
+        XCTAssertTrue(burn.waitForExistence(timeout: 5))
+        XCTAssertTrue(item(burn, "Write Speed").waitForExistence(timeout: 10))
+        settle()
+        snap(window, "05-burn")
+        burn.buttons["Cancel"].firstMatch.click()
     }
 
     /// The window's first screen with its demo button. Only shows while
@@ -96,7 +115,7 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(window.buttons["Try a Demo Airlock"].waitForExistence(timeout: 15),
                       "an airlock was found; run with none on the network")
         settle()
-        snap(window, "07-demo")
+        snap(window, "09-demo")
     }
 
     private func open(_ window: XCUIElement, _ name: String) {

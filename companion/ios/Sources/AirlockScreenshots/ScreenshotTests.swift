@@ -52,13 +52,32 @@ final class ScreenshotTests: XCTestCase {
         app.buttons["Check"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["No errors found"].firstMatch.waitForExistence(timeout: 15))
         settle()
-        snap("04-check")
+        snap("06-check")
         app.buttons["Close"].firstMatch.tap()
 
         app.buttons["Format…"].firstMatch.tap()
         XCTAssertTrue(app.navigationBars["Format"].waitForExistence(timeout: 5))
         settle()
-        snap("05-format")
+        snap("07-format")
+        app.buttons["Cancel"].firstMatch.tap()
+        settle(0.8)
+        back()
+
+        // Drive health: the T7 reports SMART.
+        open("Samsung Portable SSD T7")
+        XCTAssertTrue(app.staticTexts["Healthy"].firstMatch.waitForExistence(timeout: 10))
+        settle()
+        snap("04-health")
+        back()
+
+        // The DVD writer's Burn sheet, with the drive's write speeds.
+        open("HL-DT-ST DVDRAM GP60NS50")
+        let burn = app.buttons["Burn Image…"].firstMatch
+        XCTAssertTrue(burn.waitForExistence(timeout: 10))
+        burn.tap()
+        XCTAssertTrue(app.staticTexts["Write Speed"].firstMatch.waitForExistence(timeout: 10))
+        settle()
+        snap("05-burn")
     }
 
     /// The first screen with its demo button. Only shows while no
@@ -69,17 +88,30 @@ final class ScreenshotTests: XCTestCase {
         // Bring the button into view: it's below the steps on iPhone.
         if !demo.isHittable { app.swipeUp() }
         settle()
-        snap("06-demo")
+        snap("08-demo")
     }
 
     private func open(_ name: String) {
         let item = app.staticTexts[name].firstMatch
-        XCTAssertTrue(item.waitForExistence(timeout: 10), "\(name) not listed")
+        // Rows below the fold (the last devices on an iPhone) only exist
+        // once scrolled to: lists create their rows lazily.
+        if !item.waitForExistence(timeout: 5) {
+            for _ in 0..<4 where !item.exists { app.swipeUp(); settle(0.5) }
+        }
+        XCTAssertTrue(item.waitForExistence(timeout: 5), "\(name) not listed")
+        for _ in 0..<3 where !item.isHittable { app.swipeUp(); settle(0.5) }
         item.tap()
     }
 
     private func back() {
-        app.navigationBars.buttons.element(boundBy: 0).tap()
+        // The system back button; on iPad (iOS 27) the bar's first
+        // button can be the sidebar's instead.
+        let back = app.navigationBars.buttons["BackButton"].firstMatch
+        if back.exists {
+            back.tap()
+        } else {
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+        }
         settle(0.8)
     }
 
