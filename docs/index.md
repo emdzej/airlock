@@ -48,6 +48,8 @@ Everything the web UI does, in apps that find your Airlock by themselves.
   <img class="airlock-home-apps__phone" src="/screenshots/iphone-light.jpg" alt="Airlock on iPhone" />
 </div>
 
+<a class="airlock-store-badge" href="https://apps.apple.com/app/id6828357121"><img src="/badges/app-store.svg" alt="Download on the App Store" /></a>
+
 [See the apps →](/apps)
 
 </div>

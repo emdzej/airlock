@@ -151,3 +151,18 @@
   border-radius: 22px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
 }
+
+/* Apple's "Download on the App Store" badge: unchanged artwork, at
+   least 40 px tall, with clear space around it. */
+.airlock-store-badge {
+  display: inline-block;
+  margin: 16px 0;
+  line-height: 0;
+}
+.airlock-store-badge img {
+  height: 48px;
+  width: auto;
+}
+.airlock-home-apps .airlock-store-badge {
+  margin: 8px auto 16px;
+}

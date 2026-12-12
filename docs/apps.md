@@ -36,6 +36,8 @@ The same features on iOS and iPadOS 17 or later, plus a **Files app
 integration**: every shared drive appears as a location in Files, so
 other apps can open and save documents on it directly.
 
+<a class="airlock-store-badge" href="https://apps.apple.com/app/id6828357121"><img src="/badges/app-store.svg" alt="Download on the App Store" /></a>
+
 <div class="airlock-shot-row">
   <img src="/screenshots/iphone-light.jpg" alt="Airlock on iPhone, light mode: header card, drives and devices" />
   <img src="/screenshots/iphone-dark.jpg" alt="Airlock on iPhone, dark mode" />
@@ -44,9 +46,6 @@ other apps can open and save documents on it directly.
 <div class="airlock-shot">
   <img src="/screenshots/ipad.jpg" alt="Airlock on iPad: sidebar of airlocks next to the drives and devices of the selected one" />
 </div>
-
-The iOS app isn't on the App Store yet; it will come to TestFlight
-first.
 
 ## Try it without a Pi
 
