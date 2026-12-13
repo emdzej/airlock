@@ -203,7 +203,27 @@ private struct SidebarStyle: ViewModifier {
     func body(content: Content) -> some View {
         // On the green, the selected row's text (drawn in the tint) has to
         // be light, not the brand green.
-        if compact { content.airlockBackground() } else { content.sidebarBackground().tint(.white) }
+        if compact { content.airlockBackground() } else { content.sidebarBackground().tint(.white).legacySidebarBar() }
+    }
+}
+
+private extension View {
+    /// Before iOS 26 the sidebar's navigation bar ignores the dark scheme
+    /// the list gets, so its title was black on the green. Give the bar
+    /// the green and a dark scheme of its own. iOS 26 draws the sidebar
+    /// as glass and gets this right.
+    @ViewBuilder func legacySidebarBar() -> some View {
+        #if os(iOS)
+        if #unavailable(iOS 26) {
+            toolbarBackground(SidebarTint.top, for: .navigationBar)
+                .toolbarBackground(.visible, for: .navigationBar)
+                .toolbarColorScheme(.dark, for: .navigationBar)
+        } else {
+            self
+        }
+        #else
+        self
+        #endif
     }
 }
 

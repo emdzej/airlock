@@ -148,8 +148,10 @@ extension View {
 
 /// The icon's rim green, darkening towards the bottom.
 struct SidebarTint: View {
+    static let top = Color(red: 0.13, green: 0.36, blue: 0.27)
+
     var body: some View {
-        LinearGradient(colors: [Color(red: 0.13, green: 0.36, blue: 0.27),
+        LinearGradient(colors: [Self.top,
                                 Color(red: 0.08, green: 0.25, blue: 0.19)],
                        startPoint: .top, endPoint: .bottom)
     }
