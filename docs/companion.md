@@ -22,6 +22,16 @@ and a file browser.
 
 ## Install
 
+Get it from the Mac App Store:
+
+<a class="airlock-store-badge" href="https://apps.apple.com/app/id6828357121"><img src="/badges/mac-app-store.svg" alt="Download on the Mac App Store" /></a>
+
+Then launch it and grant **Local Network** access when macOS asks.
+
+### From the DMG
+
+The same app is also on GitHub, outside the App Store:
+
 1. Download `AirlockCompanion-<version>.dmg` from the
    [latest GitHub release](https://github.com/emdzej/airlock/releases/latest).
 2. Open the DMG and drag `AirlockCompanion.app` to `/Applications`.

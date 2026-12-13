@@ -26,7 +26,9 @@ appears. **Open Airlock…** in the menu opens the full window.
   output as it runs.
 - **Files:** browse a drive, preview, upload, rename, delete.
 
-Download `AirlockCompanion-<version>.dmg` from the
+<a class="airlock-store-badge" href="https://apps.apple.com/app/id6828357121"><img src="/badges/mac-app-store.svg" alt="Download on the Mac App Store" /></a>
+
+Or download `AirlockCompanion-<version>.dmg` from the
 [latest release](https://github.com/emdzej/airlock/releases/latest).
 See [macOS companion app](/companion) for install steps and details.
 

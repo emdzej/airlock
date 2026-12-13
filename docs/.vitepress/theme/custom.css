@@ -166,3 +166,13 @@
 .airlock-home-apps .airlock-store-badge {
   margin: 8px auto 16px;
 }
+.airlock-store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 8px auto 16px;
+}
+.airlock-store-badges .airlock-store-badge {
+  margin: 0;
+}
